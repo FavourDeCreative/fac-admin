@@ -45,7 +45,9 @@ export default function LoginPage() {
       });
       if (!res.ok) {
         if (!res.headers.get("content-type")?.includes("application/json")) {
-          throw new Error("Could not create an admin session. Check the server configuration and try again.");
+          throw new Error(
+            `Admin session endpoint returned HTTP ${res.status}. Check the server logs and Firebase Admin configuration.`
+          );
         }
 
         const responseBody: unknown = await res.json();

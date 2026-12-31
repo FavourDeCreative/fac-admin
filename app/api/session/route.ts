@@ -30,9 +30,18 @@ export async function POST(request: Request) {
     );
   }
 
-  const session = await adminAuth.createSessionCookie(idToken, {
-    expiresIn: FIVE_DAYS * 1000,
-  });
+  let session: string;
+  try {
+    session = await adminAuth.createSessionCookie(idToken, {
+      expiresIn: FIVE_DAYS * 1000,
+    });
+  } catch (error: unknown) {
+    console.error("createSessionCookie failed:", error);
+    return NextResponse.json(
+      { error: "Firebase Admin could not create a session. Check the server credentials and logs." },
+      { status: 500 }
+    );
+  }
 
   (await cookies()).set("session", session, {
     httpOnly: true,

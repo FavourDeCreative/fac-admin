@@ -20,6 +20,22 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Firebase configuration
+
+Configure these variables in `.env.local` for development and in your hosting provider's
+environment settings for deployments:
+
+- `NEXT_PUBLIC_FIREBASE_API_KEY`
+- `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
+- `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
+- `NEXT_PUBLIC_FIREBASE_APP_ID`
+- `ADMIN_EMAIL` - the Firebase Auth email allowed to access the admin dashboard
+- `FIREBASE_CLIENT_EMAIL` - service account email for Firebase Admin
+- `FIREBASE_PRIVATE_KEY` - service account private key; preserve newline escapes as `\n`
+
+Never commit Firebase service-account credentials. Changes to deployment environment
+variables require a new deployment to take effect.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
