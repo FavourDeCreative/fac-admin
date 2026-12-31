@@ -6,15 +6,28 @@ const FIVE_DAYS = 60 * 60 * 24 * 5;
 
 export async function POST(request: Request) {
   const { idToken } = await request.json();
-    const user = await adminAuth.verifyIdToken(idToken).catch((error) => {
+  const user = await adminAuth.verifyIdToken(idToken).catch((error) => {
     console.error("verifyIdToken failed:", error.message);
     return null;
   });
 
-  console.log("Login email:", user?.email, "| ADMIN_EMAIL:", process.env.ADMIN_EMAIL);
+  if (!user) {
+    return NextResponse.json(
+      {
+        error:
+          "Firebase could not verify the sign-in token. Check that the client and server use the same Firebase project.",
+      },
+      { status: 401 }
+    );
+  }
 
-  if (!user || user.email !== process.env.ADMIN_EMAIL) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (user.email !== process.env.ADMIN_EMAIL) {
+    return NextResponse.json(
+      {
+        error: "This account is not authorized as the admin. Check the ADMIN_EMAIL setting.",
+      },
+      { status: 403 }
+    );
   }
 
   const session = await adminAuth.createSessionCookie(idToken, {
