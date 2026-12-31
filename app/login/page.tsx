@@ -24,7 +24,7 @@ export default function LoginPage() {
         body: JSON.stringify({ idToken: await user.getIdToken() }),
       });
       if (!res.ok) throw new Error();
-      router.replace("/");
+      router.replace("/dashboard");
     } catch {
       setError("Login failed");
       setLoading(false);

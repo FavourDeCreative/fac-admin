@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import LogoutButton from "@/app/(dashboard)/LogoutButton";
 
 const links = [
-  { href: "/", label: "Dashboard" },
+  { href: "/dashboard", label: "Dashboard" },
   { href: "/products", label: "Products" },
   { href: "/services", label: "Services" },
     { href: "/projects", label: "Projects" },
