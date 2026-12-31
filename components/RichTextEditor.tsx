@@ -35,7 +35,7 @@ function serializeEditor(editor: HTMLElement): unknown[] {
   }
 
   function addTextBlock(
-    nodes: NodeListOf<ChildNode> | ChildNode[],
+    nodes: Iterable<Node>,
     style: string,
     listItem?: "bullet" | "number",
   ) {
@@ -102,7 +102,7 @@ function serializeEditor(editor: HTMLElement): unknown[] {
       node.childNodes.forEach((child) => visit(child, nextMarks));
     }
 
-    nodes.forEach((node) => visit(node, []));
+    for (const node of nodes) visit(node, []);
     flush();
   }
 

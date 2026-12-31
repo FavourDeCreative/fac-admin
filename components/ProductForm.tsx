@@ -26,7 +26,7 @@ export default function ProductForm() {
     setError("");
 
     try {
-      const urls = await Promise.all(files.map(uploadImage));
+      const urls = await Promise.all(files.map((file) => uploadImage(file)));
       setImages((current) => [...current, ...urls]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed");
