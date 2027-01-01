@@ -20,6 +20,7 @@ function readProductFields(formData: FormData) {
   const price = Number(priceValue);
   const stock = Number(stockValue);
   const images = formData.getAll("images").map(String);
+  const publishStatus = formData.get("publishStatus");
 
   if (
     !name ||
@@ -34,6 +35,9 @@ function readProductFields(formData: FormData) {
   ) {
     throw new Error("Enter a product name, a valid price, and a non-negative whole stock quantity.");
   }
+  if (publishStatus !== "published" && publishStatus !== "draft") {
+    throw new Error("Choose whether to publish this product or save it as a draft.");
+  }
   if (images.some((url) => !url.startsWith("https://"))) {
     throw new Error("Product images must use valid HTTPS URLs.");
   }
@@ -46,7 +50,7 @@ function readProductFields(formData: FormData) {
     category: String(formData.get("category") ?? "").trim(),
     description: String(formData.get("description") ?? "").trim(),
     images,
-    published: formData.get("published") === "on",
+    published: publishStatus === "published",
   };
 }
 

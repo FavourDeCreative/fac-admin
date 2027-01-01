@@ -390,7 +390,18 @@ body {
   color: #ffffff;
 }
 
+.admin-button--secondary {
+  border-color: var(--admin-border);
+  background: var(--admin-surface);
+  color: var(--admin-text);
+}
+
+.admin-button--secondary:hover:not(:disabled) {
+  background: var(--admin-neutral-bg);
+}
+
 .admin-button--primary:focus-visible,
+.admin-button--secondary:focus-visible,
 .admin-header-toggle:focus-visible,
 .admin-nav-link:focus-visible,
 .admin-header-profile:focus-visible {

@@ -12,14 +12,29 @@ type ProductFormValues = {
   category: string;
   description: string;
   images: string[];
-  published: boolean;
 };
 
-function SaveButton({ uploading, label }: { uploading: boolean; label: string }) {
+function ProductSubmitButton({
+  uploading,
+  label,
+  status,
+  primary = false,
+}: {
+  uploading: boolean;
+  label: string;
+  status: "published" | "draft";
+  primary?: boolean;
+}) {
   const { pending } = useFormStatus();
 
   return (
-    <button type="submit" disabled={pending || uploading} className="rounded border p-3">
+    <button
+      type="submit"
+      name="publishStatus"
+      value={status}
+      disabled={pending || uploading}
+      className={`admin-button ${primary ? "admin-button--primary" : "admin-button--secondary"} rounded-lg px-4 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60`}
+    >
       {pending ? "Saving..." : uploading ? "Uploading..." : label}
     </button>
   );
@@ -28,11 +43,9 @@ function SaveButton({ uploading, label }: { uploading: boolean; label: string })
 export default function ProductForm({
   action,
   initialValues,
-  submitLabel,
 }: {
   action: (formData: FormData) => Promise<void>;
   initialValues?: ProductFormValues;
-  submitLabel: string;
 }) {
   const [images, setImages] = useState<string[]>(initialValues?.images ?? []);
   const [uploading, setUploading] = useState(false);
@@ -77,12 +90,19 @@ export default function ProductForm({
         ))}
       </div>
 
-      <label className="flex items-center gap-2">
-        <input type="checkbox" name="published" defaultChecked={initialValues?.published} />
-        Published
-      </label>
-
-      <SaveButton uploading={uploading} label={submitLabel} />
+      <div className="flex flex-wrap gap-3">
+        <ProductSubmitButton
+          uploading={uploading}
+          label="Publish"
+          status="published"
+          primary
+        />
+        <ProductSubmitButton
+          uploading={uploading}
+          label="Save to draft"
+          status="draft"
+        />
+      </div>
     </form>
   );
 }

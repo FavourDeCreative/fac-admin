@@ -20,7 +20,6 @@ export default async function EditProductPage({
       <h1 className="text-2xl font-bold">Edit product</h1>
       <ProductForm
         action={updateProduct.bind(null, id)}
-        submitLabel="Save changes"
         initialValues={{
           name: String(product.name ?? ""),
           slug: String(product.slug ?? ""),
@@ -29,7 +28,6 @@ export default async function EditProductPage({
           category: String(product.category ?? ""),
           description: String(product.description ?? ""),
           images: Array.isArray(product.images) ? product.images.map(String) : [],
-          published: product.published === true,
         }}
       />
     </main>
