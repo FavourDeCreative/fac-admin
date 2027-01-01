@@ -74,14 +74,14 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 p-6">
-      <h1 className="text-2xl font-bold">FAC Admin</h1>
+    <main className="admin-auth-page mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 p-6">
+      <h1 className="admin-page-title text-2xl font-bold">FAC Admin</h1>
       <input
         type="email"
         placeholder="Email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="rounded border p-3"
+        className="admin-control rounded-lg p-3"
       />
       <input
         type="password"
@@ -89,12 +89,12 @@ export default function LoginPage() {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-        className="rounded border p-3"
+        className="admin-control rounded-lg p-3"
       />
-      <button onClick={handleLogin} disabled={loading} className="rounded border p-3">
+      <button onClick={handleLogin} disabled={loading} className="admin-button admin-button--primary rounded-lg p-3">
         {loading ? "Signing in..." : "Sign in"}
       </button>
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert" className="admin-error">{error}</p>}
     </main>
   );
 }

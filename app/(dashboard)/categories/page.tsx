@@ -1,6 +1,7 @@
 import ContentList, { toContentListItem } from "@/components/ContentList";
 import { adminDb } from "@/lib/firebase-admin";
 import { requireAdmin } from "@/lib/session";
+import { deleteManagedContent } from "@/app/(dashboard)/content-actions";
 
 export default async function CategoriesPage() {
   await requireAdmin();
@@ -10,7 +11,13 @@ export default async function CategoriesPage() {
     <ContentList
       title="Categories"
       emptyMessage="No categories yet."
-      items={snapshot.docs.map((doc) => toContentListItem(doc.id, doc.data()))}
+      createHref="/categories/new"
+      createLabel="Add category"
+      deleteAction={deleteManagedContent.bind(null, "categories")}
+      items={snapshot.docs.map((doc) => ({
+        ...toContentListItem(doc.id, doc.data()),
+        editHref: `/categories/${encodeURIComponent(doc.id)}`,
+      }))}
     />
   );
 }

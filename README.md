@@ -36,6 +36,30 @@ environment settings for deployments:
 Never commit Firebase service-account credentials. Changes to deployment environment
 variables require a new deployment to take effect.
 
+## Content publishing
+
+The admin panel manages the `products`, `services`, `projects`, `posts`, and
+`categories` Firestore collections. Saving a published item writes its content
+and `published: true` to Firestore; uploaded images are stored in Cloudinary
+and their HTTPS URLs are saved with the item. Unpublished items are saved with
+`published: false`.
+
+The public website is a separate application and uses the same Firestore
+collections. It reads published services, projects, posts, and products;
+service/project pages require a `coverImage`, and the site revalidates content
+pages on a 60-second interval. The admin keeps the service/project Portable
+Text descriptions, project `completedAt` dates and galleries, and product
+fields compatible with that reader.
+
+Site profile values are saved at `settings/site` in Firestore. They include
+branding, homepage copy/image, phone, address, booking/shop links, social
+links, and a default SEO description. The current public site does not read
+this settings document yet, so those profile fields require frontend
+integration before they change the live site's hard-coded sections. Admin
+sign-in credentials are not part of the editable settings. The admin display
+nickname and photo are stored separately under `adminProfiles/{uid}` and do
+not change the Firebase login identity.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

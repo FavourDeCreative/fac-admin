@@ -8,11 +8,18 @@ export async function POST(request: Request) {
   const body: unknown = await request.json();
   const folderKey =
     body && typeof body === "object" && "folder" in body ? body.folder : "products";
-  if (folderKey !== "products" && folderKey !== "posts") {
+  if (
+    folderKey !== "products" &&
+    folderKey !== "posts" &&
+    folderKey !== "services" &&
+    folderKey !== "projects" &&
+    folderKey !== "settings" &&
+    folderKey !== "admin"
+  ) {
     return NextResponse.json({ error: "Unsupported upload folder." }, { status: 400 });
   }
 
-  const folder = folderKey === "posts" ? "fac/posts" : "fac/products";
+  const folder = `fac/${folderKey}`;
   const timestamp = Math.round(Date.now() / 1000);
   const signature = createHash("sha1")
     .update(`folder=${folder}&timestamp=${timestamp}${process.env.CLOUDINARY_API_SECRET}`)

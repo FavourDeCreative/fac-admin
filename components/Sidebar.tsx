@@ -1,53 +1,71 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import LogoutButton from "@/app/(dashboard)/LogoutButton";
+import AdminIcon from "@/components/AdminIcon";
 
 const links = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/products", label: "Products" },
-  { href: "/services", label: "Services" },
-    { href: "/projects", label: "Projects" },
-  { href: "/posts", label: "Blog Posts" },
-  { href: "/categories", label: "Categories" },
-  { href: "/settings", label: "Settings" },
-];
+  { href: "/dashboard", label: "Dashboard", icon: "dashboard" },
+  { href: "/products", label: "Products", icon: "products" },
+  { href: "/services", label: "Services", icon: "services" },
+  { href: "/projects", label: "Projects", icon: "projects" },
+  { href: "/posts", label: "Blog Posts", icon: "posts" },
+  { href: "/categories", label: "Categories", icon: "categories" },
+  { href: "/settings", label: "Settings", icon: "settings" },
+] as const;
 
-export default function Sidebar() {
+export default function Sidebar({
+  expanded,
+  mobileOpen,
+  onNavigate,
+}: {
+  expanded: boolean;
+  mobileOpen: boolean;
+  onNavigate: () => void;
+}) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
 
   return (
-    <aside className="border-b md:min-h-screen md:w-60 md:shrink-0 md:border-b-0 md:border-r">
-      <div className="flex items-center justify-between p-4">
-        <p className="text-xl font-bold">FAC Admin</p>
-        <button onClick={() => setOpen(!open)} className="rounded border px-3 py-1 md:hidden">
-          {open ? "Close" : "Menu"}
-        </button>
+    <aside
+      className={`admin-sidebar ${expanded ? "admin-sidebar--expanded" : "admin-sidebar--collapsed"} ${
+        mobileOpen ? "admin-sidebar--mobile-open" : ""
+      }`}
+    >
+      <div className="admin-sidebar-brand">
+        <Link href="/dashboard" className="admin-sidebar-brand__link" onClick={onNavigate}>
+          <span className="admin-sidebar-brand__logo">F</span>
+          <span className="admin-sidebar-brand__copy">
+            <span className="admin-sidebar-brand__title">FAC Admin</span>
+            <span className="admin-sidebar-brand__subtitle">Content workspace</span>
+          </span>
+        </Link>
       </div>
 
-      <nav className={`${open ? "flex" : "hidden"} flex-col gap-1 p-4 pt-0 md:flex`}>
-        {links.map(({ href, label }) => {
-          const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+      <nav id="admin-navigation" className="admin-sidebar-nav" aria-label="Admin sections">
+        <p className="admin-sidebar-section">Workspace</p>
+        {links.map(({ href, label, icon }) => {
+          const active = pathname === href || pathname.startsWith(`${href}/`);
 
           return (
             <Link
               key={href}
               href={href}
-              onClick={() => setOpen(false)}
-              className={`rounded px-3 py-2 ${active ? "border font-bold" : ""}`}
+              onClick={onNavigate}
+              title={!expanded ? label : undefined}
+              aria-current={active ? "page" : undefined}
+              className={`admin-nav-link ${active ? "admin-nav-link--active" : ""}`}
             >
-              {label}
+              <AdminIcon name={icon} className="admin-nav-icon" />
+              <span className="admin-nav-label">{label}</span>
             </Link>
           );
         })}
-
-        <div className="mt-4 px-3">
-          <LogoutButton />
-        </div>
       </nav>
+
+      <div className="admin-sidebar-footer">
+        <LogoutButton className="admin-logout-button" />
+      </div>
     </aside>
   );
 }

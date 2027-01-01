@@ -1,13 +1,18 @@
-import Sidebar from "@/components/Sidebar";
+import AdminShell from "@/components/AdminShell";
+import { adminDb } from "@/lib/firebase-admin";
 import { requireAdmin } from "@/lib/session";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  await requireAdmin();
+  const user = await requireAdmin();
+  const profileSnapshot = await adminDb.collection("adminProfiles").doc(user.uid).get();
+  const profile = profileSnapshot.data();
 
   return (
-    <div className="min-h-screen md:flex">
-      <Sidebar />
-      <div className="min-w-0 flex-1">{children}</div>
-    </div>
+    <AdminShell
+      nickname={typeof profile?.nickname === "string" ? profile.nickname : "Admin"}
+      photoUrl={typeof profile?.photoUrl === "string" ? profile.photoUrl : ""}
+    >
+      {children}
+    </AdminShell>
   );
 }

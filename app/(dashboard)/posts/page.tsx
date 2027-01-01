@@ -1,6 +1,7 @@
 import { adminDb } from "@/lib/firebase-admin";
 import { requireAdmin } from "@/lib/session";
 import ContentList, { toContentListItem } from "@/components/ContentList";
+import { deletePost } from "./actions";
 
 export default async function PostsPage() {
   await requireAdmin();
@@ -12,6 +13,7 @@ export default async function PostsPage() {
       emptyMessage="No blog posts yet."
       createHref="/posts/new"
       createLabel="Add post"
+      deleteAction={deletePost}
       items={snapshot.docs.map((doc) => ({
         ...toContentListItem(doc.id, doc.data()),
         editHref: `/posts/${encodeURIComponent(doc.id)}`,

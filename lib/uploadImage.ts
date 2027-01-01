@@ -1,4 +1,10 @@
-export type ImageUploadFolder = "products" | "posts";
+export type ImageUploadFolder =
+  | "products"
+  | "posts"
+  | "services"
+  | "projects"
+  | "settings"
+  | "admin";
 
 export async function uploadImage(
   file: File,

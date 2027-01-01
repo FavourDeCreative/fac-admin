@@ -104,3 +104,16 @@ export async function updatePost(id: string, formData: FormData) {
   await postRef.update(update);
   done();
 }
+
+export async function deletePost(id: string) {
+  await requireAdmin();
+  if (!id || id.includes("/")) throw new Error("Invalid post ID.");
+
+  const postRef = adminDb.collection("posts").doc(id);
+  const snapshot = await postRef.get();
+  if (!snapshot.exists) throw new Error("Post not found.");
+
+  await postRef.delete();
+  revalidatePath("/posts");
+  revalidatePath("/");
+}

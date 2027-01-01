@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { uploadImage } from "@/lib/uploadImage";
+import type { ImageUploadFolder } from "@/lib/uploadImage";
 
 type PortableTextSpan = {
   _type: "span";
@@ -148,9 +149,11 @@ function serializeEditor(editor: HTMLElement): unknown[] {
 export default function RichTextEditor({
   initialHtml,
   onUploadStateChange,
+  uploadFolder = "posts",
 }: {
   initialHtml: string;
   onUploadStateChange: (uploading: boolean) => void;
+  uploadFolder?: ImageUploadFolder;
 }) {
   const editorRef = useRef<HTMLDivElement>(null);
   const bodyJsonRef = useRef<HTMLInputElement>(null);
@@ -233,7 +236,7 @@ export default function RichTextEditor({
     onUploadStateChange(true);
     setError("");
     try {
-      const src = await uploadImage(file, "posts");
+      const src = await uploadImage(file, uploadFolder);
       const editor = editorRef.current;
       if (!editor) return;
 
@@ -270,7 +273,7 @@ export default function RichTextEditor({
   return (
     <div className="flex flex-col gap-2">
       <div
-        className="flex flex-wrap gap-1 rounded border p-2"
+        className="admin-rich-toolbar flex flex-wrap gap-1 rounded border p-2"
         aria-label="Text formatting"
       >
         <select
@@ -376,7 +379,7 @@ export default function RichTextEditor({
         defaultValue="false"
       />
       {error && (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="admin-error">
           {error}
         </p>
       )}
